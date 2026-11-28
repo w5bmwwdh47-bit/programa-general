@@ -109,7 +109,7 @@ a{color:var(--green);font-weight:600}
 
 .rp-d{font-size:12px;color:var(--mute);margin-top:2px;font-weight:400}
 .sn{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.sn button{background:none;border:0;padding:8px 12px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent;cursor:pointer;font-size:13px}.sn button.on{color:var(--ink);border-bottom-color:var(--green)}
-.rp-sec{margin:14px 0 8px;font-size:13px}.rp-v{font-size:13px}.rp-p{font-size:13px;margin:4px 0}
+
 .rp-g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}.rp-g4 .s2{grid-column:span 2}
 .rp-2{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
 .rp-cols{columns:2;column-gap:28px;font-size:11.5px}.rp-cols li{break-inside:avoid;margin:3px 0}
@@ -790,20 +790,18 @@ else if(t.dataset.zs!=null){var s=S.socios[+t.dataset.zs];if(t.dataset.zl==="n")
 document.addEventListener("input",function(e){if(["zpv","zpr","zpi"].indexOf(e.target.id)>=0)zprev()});
 
 /* ===== Informe del servicio: versión compacta y ordenada ===== */
-function rview(id){var x=S.orders.find(function(o){return o.id==id}),r=x.rep,c=cl(x.cid),P=S.prices,dash=function(s){return s&&String(s).trim()?esc(s):"-"},
+function rview(id){var x=S.orders.find(function(o){return o.id==id}),r=x.rep,c=cl(x.cid),dash=function(s){return s&&String(s).trim()?esc(s):"-"},
 Q=r.quim||[{n:r.prod,c:r.dosis,u:"",m:r.met||""}],
-f=function(k,v2,w){return '<div'+(w?' class="s'+w+'"':'')+'><div class="rp-k">'+k+'</div><div class="rp-v">'+dash(v2)+'</div></div>'},
+f=function(k,v2){return '<div><div class="rp-k">'+k+'</div><div class="rp-v">'+dash(v2)+'</div></div>'},
 sec=function(t){return '<div class="rp-sec">'+t+'</div>'},
-hr=(x.ci?hh(x.ci.t):"")+(x.co?" – "+hh(x.co):""),
-bd=sec('RESUMEN DEL SERVICIO')+'<div class="rp-g4">'+f('CLIENTE',c.name,2)+f('FECHA',r.fecha||x.date)+f('TÉCNICO',r.tecn||tc(x.tech))
-+f('DIRECCIÓN',c.addr,2)+f('TELÉFONO',c.tel)+f('CORREO',c.mail)
-+f('TIPO DE SERVICIO',x.svc)+f('ÁREAS TRATADAS',r.zonas,2)+f('PRÓXIMA VISITA',r.prox)
-+f('PLAGAS ENCONTRADAS',r.plaga,2)+f('NIVEL DE INFESTACIÓN',r.nivel)+f('HORARIO',hr)+(r.area?f('ÁREA TRATADA',r.area+' m²'):'')+'</div>'
-+sec('PRODUCTOS APLICADOS')+'<table class="rp-t2"><tr><th>QUÍMICO</th><th>CANT.</th><th>UNIDAD</th><th>MÉTODO</th></tr>'+Q.map(function(z){return '<tr><td>'+dash(z.n)+'</td><td>'+dash(z.c)+'</td><td>'+dash(z.u)+'</td><td>'+dash(z.m)+'</td></tr>'}).join('')+'</table>'
-+sec('NOTAS Y RECOMENDACIONES')+'<div class="rp-2"><div><div class="rp-k">NOTAS DEL SERVICIO</div><p class="rp-p">'+dash(r.act)+(r.obs?'\n'+esc(r.obs):'')+'</p></div><div><div class="rp-k">RECOMENDACIONES DEL TÉCNICO</div><p class="rp-p">'+dash(r.rec)+'</p></div></div>'
-+sec('RECOMENDACIONES DE SEGURIDAD')+'<ul class="rp-ul rp-cols">'+SEG.map(function(s){return '<li>'+esc(s.split('{N}').join(r.reing||120))+'</li>'}).join('')+'</ul>'
-+(r.fotos&&r.fotos.length?sec('REGISTRO FOTOGRÁFICO ('+r.fotos.length+')')+'<div class="rp-ph3">'+r.fotos.map(function(s,i){return '<figure><img src="'+fsrc(s)+'" alt="Foto '+(i+1)+' del servicio"><figcaption>Foto '+(i+1)+'</figcaption></figure>'}).join('')+'</div>':'')
-+sec('FIRMA DEL CLIENTE')+'<div class="rp-sg2">'+(r.firma?'<img src="'+r.firma+'" alt="Firma del cliente">':'<div style="width:220px;height:70px;border-bottom:1px solid var(--ink)"></div>')+'<div class="rp-sn2"><b>'+esc((c.name||'').toUpperCase())+'</b><br><span>Fecha: '+esc(r.fecha||x.date)+(r.atiende?' · Atendió: '+esc(r.atiende)+(r.cargo?' ('+esc(r.cargo)+')':''):'')+'</span></div></div>'
+bd=sec('DATOS DEL CLIENTE')+'<div class="rp-g">'+f('CLIENTE',c.name)+f('TELÉFONO',c.tel)+f('DIRECCIÓN',c.addr)+f('CORREO',c.mail)+'</div>'
++sec('DATOS DEL SERVICIO')+'<div class="rp-g">'+f('FECHA',r.fecha||x.date)+f('TÉCNICO RESPONSABLE',r.tecn||tc(x.tech))+f('TIPO DE SERVICIO',x.svc)+f('PRÓXIMA VISITA SUGERIDA',r.prox)+f('ÁREAS TRATADAS',r.zonas)+f('PLAGAS ENCONTRADAS',r.plaga)+'</div>'
++sec('QUÍMICOS UTILIZADOS')+'<table class="rp-t2"><tr><th>QUÍMICO</th><th>CANT.</th><th>UNIDAD</th><th>MÉTODO</th></tr>'+Q.map(function(z){return '<tr><td>'+dash(z.n)+'</td><td>'+dash(z.c)+'</td><td>'+dash(z.u)+'</td><td>'+dash(z.m)+'</td></tr>'}).join('')+'</table>'
++sec('NOTAS DEL SERVICIO')+'<p class="rp-p">'+dash(r.act)+'</p>'+(r.obs?'<p class="rp-p">'+esc(r.obs)+'</p>':'')
++sec('RECOMENDACIONES ESPECÍFICAS DEL TÉCNICO')+'<p class="rp-p">'+dash(r.rec)+'</p>'
++sec('RECOMENDACIONES GENERALES DE SEGURIDAD')+'<ul class="rp-ul">'+SEG.map(function(s){return '<li>'+esc(s.split('{N}').join(r.reing||120))+'</li>'}).join('')+'</ul>'
++(r.fotos&&r.fotos.length?sec('FOTOS DEL SERVICIO')+'<div class="rp-ph">'+r.fotos.map(function(s,i){return '<figure><img src="'+fsrc(s)+'" alt="Foto '+(i+1)+' del servicio"><figcaption>Foto '+(i+1)+'</figcaption></figure>'}).join('')+'</div>':'')
++sec('FIRMA DEL CLIENTE')+'<div class="rp-sg">'+(r.firma?'<img src="'+r.firma+'" alt="Firma del cliente">':'<div style="height:110px"></div>')+'</div><div class="rp-sn"><b>'+esc((c.name||'').toUpperCase())+'</b><br><span>Firma del cliente · Fecha: '+esc(r.fecha||x.date)+(r.atiende?' · Atendió: '+esc(r.atiende)+(r.cargo?' ('+esc(r.cargo)+')':''):'')+'</span></div>'
 +(r.plagas&&r.plagas.length&&r.incd!==false?sec('ANEXO · DESCRIPCIÓN DE PLAGAS Y VECTORES')+'<div class="rp-an">'+r.plagas.map(function(p){return '<p><b>'+esc(p.n)+'.</b>'+(p.d?' '+esc(p.d):' Plaga o vector adicional identificado por el técnico durante el servicio.')+'</p>'}).join('')+'</div>':'');
 return '<div class="noprint row" style="margin-bottom:14px"><button class="btn alt" data-act="rv-close">Volver</button><button class="btn" data-act="r-print">Imprimir o guardar PDF</button></div>'+docShell('INFORME DE SERVICIO DE CONTROL DE PLAGAS',bd)}
 
@@ -841,16 +839,17 @@ hoy=mo.filter(function(x){return x.status!="Completada"&&x.date==td}).length+md.
 h='<h1>Mis servicios</h1><p class="note" style="margin:6px 0 0">'+(pend?'Tienes '+pend+' pendiente'+(pend>1?'s':'')+(hoy?' · '+hoy+' para hoy':''):'No tienes servicios pendientes')+'</p><br>';
 if(!mo.length&&!md.length)return h+'<div class="empty">No tienes servicios asignados. Cuando el administrador te asigne uno (fumigación o extintores), aparecerá aquí.</div>';
 return h+(mo.length?'<h2 style="margin:18px 0 12px">Fumigación y control de plagas</h2>'+techOld():'')+techDel()}
-function drview(id){var o=S.del.find(function(x){return x.id==id}),r=o.rep||{},c=S.clients.find(function(x){return x.name==o.cliente})||{},dash=function(s){return s&&String(s).trim()?esc(s):"-"},
-f=function(k,v2,w){return '<div'+(w?' class="s'+w+'"':'')+'><div class="rp-k">'+k+'</div><div class="rp-v">'+dash(v2)+'</div></div>'},sec=function(t){return '<div class="rp-sec">'+t+'</div>'},
-hr=(o.ci?hh(o.ci.t):"")+(o.co?" – "+hh(o.co):""),rg=isRg(o),
-gal=function(a,t){return a&&a.length?sec(t+' ('+a.length+')')+'<div class="rp-ph3">'+a.map(function(s,i){return '<figure><img src="'+fsrc(s)+'" alt="Foto '+(i+1)+'"><figcaption>Foto '+(i+1)+'</figcaption></figure>'}).join('')+'</div>':''},
-bd=sec(rg?'RESUMEN DE LA RECOGIDA':'RESUMEN DE LA ENTREGA')+'<div class="rp-g4">'+f('CLIENTE',o.cliente,2)+f('FECHA',r.fecha||o.fecha)+f('TÉCNICO',r.tecn||tc(o.tech))+f('DIRECCIÓN',o.dir||c.addr,2)+f('TIPO',o.tipo)+f('HORARIO',hr)+f(rg?'ENTREGA (CLIENTE)':'RECIBE',(r.recibe||"")+(r.cargo?' ('+r.cargo+')':''),2)+f('TELÉFONO',c.tel)+'</div>'
+function drview(id){var o=S.del.find(function(x){return x.id==id}),r=o.rep||{},c=S.clients.find(function(x){return x.name==o.cliente})||{},rg=isRg(o),dash=function(s){return s&&String(s).trim()?esc(s):"-"},
+f=function(k,v2){return '<div><div class="rp-k">'+k+'</div><div class="rp-v">'+dash(v2)+'</div></div>'},sec=function(t){return '<div class="rp-sec">'+t+'</div>'},
+gal=function(a,t){return a&&a.length?sec(t)+'<div class="rp-ph">'+a.map(function(s,i){return '<figure><img src="'+fsrc(s)+'" alt="Foto '+(i+1)+'"><figcaption>Foto '+(i+1)+'</figcaption></figure>'}).join('')+'</div>':''},
+nf=(r.fotosE||[]).length+(r.fotosR||[]).length,
+bd=sec('DATOS DEL CLIENTE')+'<div class="rp-g">'+f('CLIENTE',o.cliente)+f('TELÉFONO',c.tel)+f('DIRECCIÓN',o.dir||c.addr)+f('CORREO',c.mail)+'</div>'
++sec(rg?'DATOS DE LA RECOGIDA':'DATOS DE LA ENTREGA')+'<div class="rp-g">'+f('FECHA',r.fecha||o.fecha)+f('TÉCNICO RESPONSABLE',r.tecn||tc(o.tech))+f('TIPO DE SERVICIO',o.tipo)+f(rg?'PERSONA QUE ENTREGA':'PERSONA QUE RECIBE',(r.recibe||"")+(r.cargo?' ('+r.cargo+')':''))+'</div>'
 +sec(rg?'EXTINTORES PROGRAMADOS PARA RECOGER':'EXTINTORES Y PRODUCTOS ENTREGADOS')+'<table class="rp-t2"><tr><th>DESCRIPCIÓN</th><th style="text-align:right">CANT.</th></tr>'+(o.items||[]).filter(function(i){return i.d}).map(function(i){return '<tr><td>'+esc(i.d)+'</td><td style="text-align:right">'+i.q+'</td></tr>'}).join('')+'</table>'
 +sec(rg?'EXTINTORES RECOGIDOS':'EXTINTORES RECIBIDOS')+((r.recib&&r.recib.length)?'<table class="rp-t2"><tr><th>EXTINTOR</th><th>SERIAL / OBSERVACIÓN</th><th style="text-align:right">CANT.</th></tr>'+r.recib.map(function(x){return '<tr><td>'+dash(x.d)+'</td><td>'+dash(x.s)+'</td><td style="text-align:right">'+x.q+'</td></tr>'}).join('')+'</table>':'<p class="rp-p">'+(rg?'No se registraron extintores recogidos.':'No se recibieron extintores.')+'</p>')
-+(r.notas?sec(rg?'NOTAS DE LA RECOGIDA':'NOTAS DE LA ENTREGA')+'<p class="rp-p">'+esc(r.notas)+'</p>':'')
-+gal(r.fotosE,'FOTOS · EXTINTORES ENTREGADOS')+gal(r.fotosR,rg?'FOTOS · EXTINTORES RECOGIDOS':'FOTOS · EXTINTORES RECIBIDOS')+((r.fotosE||[]).length+(r.fotosR||[]).length?'':'<p class="rp-p" style="color:var(--mute)">No se adjuntaron fotos de evidencia.</p>')
-+sec(rg?'FIRMA DE QUIEN ENTREGA':'FIRMA DE QUIEN RECIBE')+'<div class="rp-sg2">'+(r.firma?'<img src="'+r.firma+'" alt="Firma">':'<div style="width:220px;height:70px;border-bottom:1px solid var(--ink)"></div>')+'<div class="rp-sn2"><b>'+esc((r.recibe||o.cliente||"").toUpperCase())+'</b><br><span>Fecha: '+esc(r.fecha||o.fecha)+'</span></div></div>';
++sec(rg?'NOTAS DE LA RECOGIDA':'NOTAS DE LA ENTREGA')+'<p class="rp-p">'+dash(r.notas)+'</p>'
++gal(r.fotosE,'FOTOS · EXTINTORES ENTREGADOS')+gal(r.fotosR,rg?'FOTOS · EXTINTORES RECOGIDOS':'FOTOS · EXTINTORES RECIBIDOS')+(nf?'':'<p class="rp-p" style="color:var(--mute)">No se adjuntaron fotos de evidencia.</p>')
++sec(rg?'FIRMA DE QUIEN ENTREGA':'FIRMA DE QUIEN RECIBE')+'<div class="rp-sg">'+(r.firma?'<img src="'+r.firma+'" alt="Firma">':'<div style="height:110px"></div>')+'</div><div class="rp-sn"><b>'+esc((r.recibe||o.cliente||"").toUpperCase())+'</b><br><span>'+(rg?'Firma de quien entrega':'Firma de quien recibe')+' · Fecha: '+esc(r.fecha||o.fecha)+'</span></div>';
 return '<div class="noprint row" style="margin-bottom:14px"><button class="btn alt" data-dr="close">Volver</button><button class="btn" data-dr="print">Imprimir o guardar PDF</button></div>'+docShell(rg?'INFORME DE RECOGIDA DE EXTINTORES':'INFORME DE ENTREGA Y RECEPCIÓN DE EXTINTORES',bd)}
 document.addEventListener("input",function(e){var d=e.target.dataset;if(d.rx!=null&&rcv[+d.rx])rcv[+d.rx][d.rf]=e.target.value});
 document.addEventListener("change",async function(e){var t=e.target,k=t.dataset.ph;if(k!="E"&&k!="R")return;var a=k=="E"?phE:phR,fs=[].slice.call(t.files);t.value="";
