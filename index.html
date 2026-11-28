@@ -6,7 +6,7 @@
 <title>Control de plagas y vectores</title>
 <script src="config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2f6f4f">
+<meta name="theme-color" content="#111111">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,10 +15,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f2f4f1;--surf:#fff;--ink:#17252a;--mute:#5d6b70;--line:#d9dfdb;--green:#2f6f4f;--amber:#e0a100;--red:#b3402f;--ong:#fff;
+:root{--bg:#f5f5f5;--surf:#fff;--ink:#111;--mute:#5f5f5f;--line:#dcdcdc;--green:#111;--amber:#111;--red:#b3402f;--ong:#fff;--side:#111;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12191b;--surf:#1b2528;--ink:#e7eeea;--mute:#9aa9a4;--line:#2c3a3d;--green:#5fb98a;--amber:#f0b429;--red:#e07a66;--ong:#0f1a14}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#12191b;--surf:#1b2528;--ink:#e7eeea;--mute:#9aa9a4;--line:#2c3a3d;--green:#5fb98a;--amber:#f0b429;--red:#e07a66;--ong:#0f1a14}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f0f0f;--surf:#1a1a1a;--ink:#f2f2f2;--mute:#a0a0a0;--line:#333;--green:#f2f2f2;--amber:#fff;--red:#e07a66;--ong:#111;--side:#000}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f0f0f;--surf:#1a1a1a;--ink:#f2f2f2;--mute:#a0a0a0;--line:#333;--green:#f2f2f2;--amber:#fff;--red:#e07a66;--ong:#111;--side:#000}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3{margin:0;line-height:1.15}h1{font-size:26px;font-weight:800}h2{font-size:19px;font-weight:700}h3{font-size:15px;font-weight:700}
@@ -56,8 +56,8 @@ th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-s
 .job p{margin:4px 0;color:var(--mute);font-size:14px}.job .act{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
 .empty{color:var(--mute);padding:18px 0}.note{font-size:13px;color:var(--mute);margin-top:24px}
 .rp{min-width:0!important;width:100%;border-collapse:collapse}.rp>thead>tr>td,.rp>tbody>tr>td,.rp>tfoot>tr>td{border:0;padding:0}
-.rp-h{text-align:right}.rp-t{font-size:22px;font-weight:800;color:#5a8f69;line-height:1.1}.rp-s{font-size:15px;font-weight:800;margin-top:2px}.rp-c{font-size:12px;color:var(--mute);margin-top:6px}
-.rp-line{height:3px;background:#5a8f69;margin:10px 0 6px}.rp-sec{border-left:5px solid #5a8f69;padding-left:8px;font-weight:800;font-size:15px;margin:20px 0 10px;break-after:avoid}
+.rp-h{text-align:right}.rp-t{font-size:22px;font-weight:800;color:#111;line-height:1.1}.rp-s{font-size:15px;font-weight:800;margin-top:2px}.rp-c{font-size:12px;color:var(--mute);margin-top:6px}
+.rp-line{height:3px;background:#111;margin:10px 0 6px}.rp-sec{border-left:5px solid #111;padding-left:8px;font-weight:800;font-size:15px;margin:20px 0 10px;break-after:avoid}
 .rp-g{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}.rp-k{font-size:11px;color:var(--mute);letter-spacing:.05em}.rp-v{font-size:14px;overflow-wrap:anywhere}
 .rp-p{margin:6px 0;white-space:pre-wrap;font-size:14px}.rp-ul{margin:6px 0 0;padding-left:20px;font-size:13px}.rp-ul li{margin:5px 0}
 .rp-t2{width:100%;min-width:0!important;border-collapse:collapse}.rp-t2 th{font-size:11px;color:var(--mute);letter-spacing:.05em;border-bottom:2px solid var(--line)}.rp-t2 td{font-size:14px}
@@ -76,8 +76,8 @@ th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-s
 .mchip{color:#fff;border-radius:3px;font-size:11px;padding:1px 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 @media print{.top,nav,.noprint{display:none!important}:root{--bg:#fff!important;--surf:#fff!important;--ink:#000!important;--mute:#444!important;--line:#999!important}.panel{border:0}}
 
-:root{--bg:#f3f2ee;--surf:#fff;--ink:#1b2420;--mute:#69726c;--line:#dedcd4;--green:#1f5c45;--amber:#b7791f;--red:#a63d2f;--side:#13281f}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101714;--surf:#18211d;--ink:#e6ece8;--mute:#93a39b;--line:#27342e;--green:#4fae82;--amber:#e0a63a;--red:#e07a66;--side:#0c1511}}
+:root{--bg:#f5f5f5;--surf:#fff;--ink:#111;--mute:#5f5f5f;--line:#dcdcdc;--green:#111;--amber:#111;--red:#b3402f;--side:#111}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f0f;--surf:#1a1a1a;--ink:#f2f2f2;--mute:#a0a0a0;--line:#333;--green:#f2f2f2;--amber:#fff;--red:#e07a66;--side:#000}}
 body{font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
 h1{font-size:22px;font-weight:600;letter-spacing:-.01em;padding-bottom:12px;border-bottom:1px solid var(--line);margin:0 0 20px}h1+br,h2+br{display:none}
 h2{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
@@ -90,13 +90,13 @@ input,select,textarea{border-radius:3px;background:var(--surf)}input:focus,selec
 label{font-size:11.5px;font-weight:500;letter-spacing:.02em}.lbl{font-size:11.5px;color:var(--mute);margin-bottom:4px}
 .chk{flex-direction:row!important;align-items:center;gap:6px;display:inline-flex;min-width:0;margin:2px 14px 2px 0;color:var(--ink);flex:none!important}.chk input{width:auto}
 .door,.job{border-radius:3px}.note{font-size:12px}
-.top{background:var(--side);color:#e8efe9;padding:14px 18px}.top button{border-radius:3px;font-size:12px;border-color:rgba(255,255,255,.35)}
-.brand{display:flex;align-items:center;gap:10px;flex:1}.top .brand b{flex:none;min-width:0;font-size:13px;font-weight:600;letter-spacing:.03em;line-height:1.2;color:#fff;display:block}.brand small{display:block;font-size:10.5px;color:#9db3a7;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.top{background:var(--side);color:#ececec;padding:14px 18px}.top button{border-radius:3px;font-size:12px;border-color:rgba(255,255,255,.35)}
+.brand{display:flex;align-items:center;gap:10px;flex:1}.top .brand b{flex:none;min-width:0;font-size:13px;font-weight:600;letter-spacing:.03em;line-height:1.2;color:#fff;display:block}.brand small{display:block;font-size:10.5px;color:#a8a8a8;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
 nav{background:var(--surf)}nav button{font-size:13px}nav button.on{border-bottom-color:var(--green)}
 #app.adm{display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
 #app.adm .top{grid-column:1;grid-row:1;flex-direction:column;align-items:stretch;gap:14px;padding:22px 16px 10px}
 #app.adm nav{grid-column:1;grid-row:2;flex-direction:column;background:var(--side);border:0;padding:6px 8px 20px;gap:0;overflow:visible}
-#app.adm nav button{text-align:left;border:0;border-left:3px solid transparent;padding:9px 12px;color:#aebfb5;font-weight:500;border-radius:0}
+#app.adm nav button{text-align:left;border:0;border-left:3px solid transparent;padding:9px 12px;color:#b5b5b5;font-weight:500;border-radius:0}
 #app.adm nav button:hover{color:#fff}#app.adm nav button.on{color:#fff;background:rgba(255,255,255,.07);border-left-color:var(--amber)}
 #app.adm main{grid-column:2;grid-row:1/3;max-width:1120px;width:100%;margin:0;padding:30px 36px 72px}
 @media(max-width:900px){#app.adm{display:block}#app.adm .top{flex-direction:row;align-items:center;padding:12px 16px}#app.adm nav{flex-direction:row;overflow-x:auto;padding:0 10px}#app.adm nav button{border-left:0;border-bottom:3px solid transparent;white-space:nowrap}#app.adm nav button.on{border-bottom-color:var(--amber)}#app.adm main{padding:20px 16px 56px}}
@@ -117,12 +117,44 @@ a{color:var(--green);font-weight:600}
 .rp-sg2{display:flex;gap:18px;align-items:flex-end;break-inside:avoid}.rp-sg2 img{max-height:80px;background:#fff;border:1px solid var(--line);border-radius:3px;padding:4px}.rp-sn2{font-size:12.5px}.rp-sn2 span{color:var(--mute);font-size:11.5px}
 .rp-an{font-size:11.5px;line-height:1.45}.rp-an p{margin:5px 0}
 @media(max-width:700px){.rp-g4{grid-template-columns:1fr 1fr}.rp-2{grid-template-columns:1fr}.rp-ph3{grid-template-columns:1fr 1fr}.rp-cols{columns:1}}
-.rp-intro{font-size:13px;line-height:1.55;margin:14px 0 2px;padding:10px 14px;border-left:3px solid #5a8f69;background:color-mix(in srgb,var(--green) 6%,transparent)}
+.rp-intro{font-size:13px;line-height:1.55;margin:14px 0 2px;padding:10px 14px;border-left:3px solid #111;background:color-mix(in srgb,var(--green) 6%,transparent)}
 .ev.evd{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 6px,transparent 6px 12px);border:1px dashed rgba(255,255,255,.85)}.evt{font-size:9px;font-weight:700;letter-spacing:.05em;background:rgba(0,0,0,.28);padding:0 3px;border-radius:2px}
 .mchip.d{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.2) 0 5px,transparent 5px 10px)}
+
+/* ===== Diseño tipo Fluent (Microsoft) ===== */
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+h1{font-size:28px;font-weight:600;letter-spacing:-.01em}h2,h3{font-weight:600}
+.ic{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px}
+.panel,.stat,.door,.job{border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.07),0 0 0 .5px rgba(0,0,0,.05)}
+.door{border-left-width:1px;border-top:4px solid var(--green);transition:box-shadow .15s,transform .15s}.door:hover{box-shadow:0 10px 28px rgba(0,0,0,.14);transform:translateY(-2px)}.door>.ic{color:var(--green);margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:4px;padding:7px 14px;font-weight:600;font-size:14px;line-height:20px;transition:filter .12s,box-shadow .12s,background .12s}.btn .ic{vertical-align:middle}
+.btn:hover{filter:brightness(1.08);box-shadow:0 2px 8px rgba(0,0,0,.2)}.btn:active{filter:brightness(.94);transform:translateY(1px)}
+.btn.alt{background:var(--surf);color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 1px rgba(0,0,0,.05)}.btn.alt:hover{filter:none;background:color-mix(in srgb,var(--green) 9%,var(--surf))}
+.btn.sm{padding:4px 10px;font-size:13px;line-height:18px}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{border-radius:4px;border:1px solid var(--line);border-bottom:1px solid color-mix(in srgb,var(--ink) 50%,transparent);padding:6px 10px;font:inherit;background:var(--surf);color:var(--ink);transition:border-color .12s}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):focus,select:focus,textarea:focus{outline:0;border-bottom:2px solid var(--green);padding-bottom:5px}
+table th{font-size:12px;font-weight:600;color:var(--mute)}.tw tr:hover td{background:color-mix(in srgb,var(--green) 5%,transparent)}
+.chip{border-width:0;font-weight:600;padding:2px 10px;background:color-mix(in srgb,currentColor 13%,transparent)}
+.stat{position:relative;padding:16px}.stat b{font-size:30px;font-weight:600;line-height:1.1}.stat>.ic{position:absolute;top:14px;right:14px;color:var(--green);opacity:.85}
+#app.adm nav button{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:6px;font-size:14px;font-weight:500;margin:1px 0;position:relative;border-left-width:0}
+#app.adm nav button .ic{opacity:.85}#app.adm nav button.on .ic{opacity:1}
+#app.adm nav button.on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--amber)}
+@media(max-width:900px){#app.adm nav button.on::before{display:none}#app.adm nav button{padding:10px 12px}}
+.ev{border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+@media print{.ic{display:none}}
+
+/* ===== Blanco y negro ===== */
+.chip{color:var(--mute)}
+.chip.Completada,.chip.Entregada,.chip.Vigente{background:var(--ink);color:var(--surf)}
+.chip.En-curso,.chip.Despachada{color:var(--ink);background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.chip.Vencido{color:var(--red)}
+#app.adm nav button.on::before{background:#fff}
+@media(max-width:900px){#app.adm nav button.on{border-bottom-color:#fff}}
+.rp-intro{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h4v-5h4v5h4v-9"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4h6v2H9zM7 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1M9 11h6M9 15h6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="i-money" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6.5 10v.01M17.5 14v.01"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c0-3 2.5-5 6-5s6 2 6 5M16 6a2.5 2.5 0 0 1 0 5M17 14c2.5.4 4 2 4 5"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><path d="M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c0-3.5 3-6 7-6s7 2.5 7 6z"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5 4.5 4.5 0 0 1 17.5 18zM12 16v-5M9.5 13l2.5-2.5 2.5 2.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 10.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.01"/></symbol></svg>
 <div id="app"></div>
 <script>
 var KEY="ctrl-plagas-v1",SERV=["Fumigación","Desratización","Control de vectores (Aedes)","Desinsectación","Desinfección"],
@@ -150,17 +182,23 @@ function nid(a){return a.reduce(function(m,x){return Math.max(m,x.id)},0)+1}
 function opts(a,f){return a.map(function(x){return '<option value="'+(x.id||esc(x))+'">'+esc(f?f(x):x)+'</option>'}).join("")}
 function v(id){return document.getElementById(id).value.trim()}
 
+var NI={resumen:"home",ordenes:"clipboard",agenda:"calendar",cotiz:"doc",finanzas:"money",control:"shield",clientes:"people",tecnicos:"person",respaldo:"cloud"},
+DEC=[[/^¿?Eliminar/,"trash"],[/Imprimir/,"print"],[/^(Editar|Reprogramar|Precios)/,"edit"],[/^(Programar|Nuevo|Nueva|Agregar|Crear)/,"plus"],[/^Guardar/,"save"],[/^(Volver|Atrás)/,"back"],[/^(Cerrar|Cancelar|Quitar)/,"close"],[/^(Ver|Informe)/,"eye"],[/^(Completar|Registrar|Marcar)/,"check"],[/^Iniciar/,"play"]],
+SI={"Pendientes":"clock","En curso":"play","Completadas":"check","Clientes":"people","Vencidos":"warn","Vencen en 30 días":"clock","Registros":"doc"};
+function ic(n,z){return '<svg class="ic" width="'+(z||20)+'" height="'+(z||20)+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
+function dec(r){[].forEach.call(r.querySelectorAll("button.btn"),function(b){if(b.querySelector("svg"))return;var t=b.textContent.trim();for(var i=0;i<DEC.length;i++)if(DEC[i][0].test(t)){b.insertAdjacentHTML("afterbegin",ic(DEC[i][1],16));break}});
+[].forEach.call(r.querySelectorAll(".stat"),function(e){if(e.querySelector(".ic"))return;var l=e.querySelector("span"),k=l&&SI[l.textContent.trim()];if(k)e.insertAdjacentHTML("afterbegin",ic(k,22))})}
 function render(){var h="";if(!ses&&cloud){var a0=document.getElementById("app");a0.className="";a0.innerHTML=cloudView();return}if(!ses&&lgv){document.getElementById("app").innerHTML=authView();return}
 if(!ses){h='<div class="login"><h1>'+esc(S.prices.company)+'</h1><p>Plataforma interna de la empresa. Elige tu portal para registrar y consultar los servicios.</p><div class="doors">'+
-'<div class="door"><h2>Portal de administración</h2><p>Crea órdenes, asigna técnicos, gestiona clientes y revisa los informes.</p><button class="btn" data-act="login-admin">Entrar como administrador</button></div>'+
-'<div class="door t"><h2>Portal de técnicos</h2><p>Consulta tus servicios del día y registra lo aplicado en campo.</p><label>¿Quién eres?<select id="who">'+opts(S.techs,function(t){return t.name})+'</select></label><br><button class="btn" data-act="login-tech">Entrar como técnico</button></div></div>'+
-'<p class="note">Compilación 2026-11-28-k · Versión de demostración: los datos se guardan solo en este navegador. Para uso real con varios usuarios se necesita un servidor y acceso con clave.</p></div>';
+'<div class="door">'+ic("shield",32)+'<h2>Portal de administración</h2><p>Crea órdenes, asigna técnicos, gestiona clientes y revisa los informes.</p><button class="btn" data-act="login-admin">Entrar como administrador</button></div>'+
+'<div class="door t">'+ic("person",32)+'<h2>Portal de técnicos</h2><p>Consulta tus servicios del día y registra lo aplicado en campo.</p><label>¿Quién eres?<select id="who">'+opts(S.techs,function(t){return t.name})+'</select></label><br><button class="btn" data-act="login-tech">Entrar como técnico</button></div></div>'+
+'<p class="note">Compilación 2026-11-28-l · Versión de demostración: los datos se guardan solo en este navegador. Para uso real con varios usuarios se necesita un servidor y acceso con clave.</p></div>';
 }else{
 var adm=ses.role=="admin";
-h='<div class="top"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#5a8f69"/><rect x="11" y="10" width="10" height="17" rx="2.5" fill="#fff"/><rect x="13" y="6" width="6" height="4" fill="#fff"/><path d="M19 8h5v8" stroke="#fff" stroke-width="1.6" fill="none"/></svg><div><b>'+esc(S.prices.rRazon||"EXTINPLAGAS")+'</b><small>'+(adm?"Administración":"Técnico · "+esc(tc(ses.id)))+'</small>'+(cloud?'<small id="cst">Nube: '+cLabel()+'</small>':'')+'</div></div><button data-act="out">'+(cloud?"Cerrar sesión":"Cambiar portal")+'</button></div>';
-if(adm){h+='<nav>'+[["resumen","Resumen"],["ordenes","Órdenes y entregas"],["agenda","Calendario"],["cotiz","Cotizaciones"],["finanzas","Finanzas"],["control","Certificados y servicios"],["clientes","Clientes"],["tecnicos","Técnicos"],["respaldo","Respaldo y seguridad"]].map(function(t){return '<button class="'+(tab==t[0]?"on":"")+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join("")+'</nav>'}
+h='<div class="top"><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#111"/><rect x="11" y="10" width="10" height="17" rx="2.5" fill="#fff"/><rect x="13" y="6" width="6" height="4" fill="#fff"/><path d="M19 8h5v8" stroke="#fff" stroke-width="1.6" fill="none"/></svg><div><b>'+esc(S.prices.rRazon||"EXTINPLAGAS")+'</b><small>'+(adm?"Administración":"Técnico · "+esc(tc(ses.id)))+'</small>'+(cloud?'<small id="cst">Nube: '+cLabel()+'</small>':'')+'</div></div><button data-act="out">'+(cloud?"Cerrar sesión":"Cambiar portal")+'</button></div>';
+if(adm){h+='<nav>'+[["resumen","Resumen"],["ordenes","Órdenes y entregas"],["agenda","Calendario"],["cotiz","Cotizaciones"],["finanzas","Finanzas"],["control","Certificados y servicios"],["clientes","Clientes"],["tecnicos","Técnicos"],["respaldo","Respaldo y seguridad"]].map(function(t){return '<button class="'+(tab==t[0]?"on":"")+'" data-tab="'+t[0]+'">'+ic(NI[t[0]],20)+'<span>'+t[1]+'</span></button>'}).join("")+'</nav>'}
 h+='<main>'+(rvd?drview(rvd):rv?rview(rv):adm?admin():tech())+'</main>'}
-var ap=document.getElementById("app");ap.className=ses?(ses.role=="admin"?"adm":"tch"):"";ap.innerHTML=h;try{drawDP("E");drawDP("R")}catch(x){}if(cloud)[].slice.call(ap.querySelectorAll("h2")).forEach(function(e){if(e.textContent=="Contraseña de administrador")e.closest(".panel").style.display="none"})}
+var ap=document.getElementById("app");ap.className=ses?(ses.role=="admin"?"adm":"tch"):"";ap.innerHTML=h;try{drawDP("E");drawDP("R")}catch(x){}try{dec(ap)}catch(x){}if(cloud)[].slice.call(ap.querySelectorAll("h2")).forEach(function(e){if(e.textContent=="Contraseña de administrador")e.closest(".panel").style.display="none"})}
 
 function admin(){var o=S.orders,h="";if(tab=="agenda")return agenda();if(tab=="entregas")tab="ordenes";if(tab=="clientes")return hc?hoja():cli();if(tab=="respaldo")return resp();if(tab=="cotiz")return cot();if(tab=="finanzas")return fz();if(tab=="control")return ctl();
 if(tab=="resumen"){var oo=o.concat((S.del||[]).map(function(d){return{svc:d.tipo,status:d.estado=="Entregada"?"Completada":d.estado=="Despachada"?"En curso":"Pendiente"}})),c=function(s){return oo.filter(function(x){return x.status==s}).length},mx=1,by={};
@@ -267,7 +305,7 @@ document.addEventListener("change",function(e){var t=e.target;if(t.id!="fph-old"
 function kv(a,b){return b?'<p style="margin:5px 0;white-space:pre-wrap"><span style="color:var(--mute)">'+a+':</span> '+esc(b)+'</p>':''}
 function rviewOld(id){var x=S.orders.find(function(o){return o.id==id}),r=x.rep,c=cl(x.cid),P=S.prices;
 return '<div class="noprint row" style="margin-bottom:14px"><button class="btn alt" data-act="rv-close">Volver</button><button class="btn" data-act="r-print">Imprimir o guardar PDF</button></div><div class="panel"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><h1>'+esc(P.company)+'</h1><p style="margin:2px 0;color:var(--mute)">NIT '+esc(P.nit)+'</p></div><div style="text-align:right"><h2>Informe de servicio OS-'+String(x.id).padStart(4,"0")+'</h2><p style="margin:2px 0;color:var(--mute)">Fecha: '+esc(r.fecha||x.date)+'</p></div></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><h3>Datos del servicio</h3>'+kv('Cliente',c.name)+kv('Dirección',c.addr)+kv('Servicio contratado',x.svc)+kv('Técnico',r.tecn||tc(x.tech))+kv('Atendido por',r.atiende+(r.cargo?' ('+r.cargo+')':''))+kv('Hora de llegada',x.ci?hh(x.ci.t):'')+kv('Hora de salida',x.co?hh(x.co):'')+kv('Ubicación del check-in',x.ci&&x.ci.lat?x.ci.lat.toFixed(5)+', '+x.ci.lng.toFixed(5):'')+'<h3 style="margin-top:14px">Actividad</h3>'+kv('Actividad realizada',r.act)+kv('Plagas encontradas',r.plaga)+kv('Nivel de infestación',r.nivel)+kv('Áreas intervenidas',r.zonas)+(r.plagas&&r.plagas.length?'<h3 style="margin-top:14px">Plagas y vectores identificados</h3>'+r.plagas.map(function(p){return '<p style="margin:6px 0"><b>'+esc(p.n)+'.</b>'+(p.d?' '+esc(p.d):' Plaga o vector adicional identificado por el técnico durante el servicio.')+'</p>'}).join(""):'')+'<h3 style="margin-top:14px">Producto aplicado</h3>'+kv('Insecticida o producto',r.prod)+kv('Ingrediente activo',r.ing)+kv('Dosis',r.dosis)+kv('Método',r.met)+kv('Área tratada',r.area+' m²')+(r.obs||r.rec||r.prox?'<h3 style="margin-top:14px">Observaciones y recomendaciones</h3>'+kv('Observaciones',r.obs)+kv('Recomendaciones',r.rec)+kv('Próxima visita',r.prox):'')+(r.fotos&&r.fotos.length?'<h3 style="margin-top:14px">Registro fotográfico</h3><div class="row" style="margin:8px 0">'+r.fotos.map(function(s,i){return '<img src="'+fsrc(s)+'" alt="Foto '+(i+1)+' del servicio" style="width:220px;max-width:100%;border-radius:4px">'}).join("")+'</div>':'')+'<div class="row" style="margin-top:48px"><div style="flex:1;min-width:200px;border-top:1px solid var(--ink);padding-top:4px">Firma del técnico</div><div style="flex:1;min-width:200px">'+(r.firma?'<img src="'+r.firma+'" alt="Firma" style="height:64px;background:#fff;display:block">':'<div style="height:64px"></div>')+'<div style="border-top:1px solid var(--ink);padding-top:4px">Firma de quien atiende</div></div></div></div>'}
-var cv="sem",cdate=today(),ctf="",cd=null,cerr="",GS=6,GE=20,PX=44,WS=420,WE=1080,DUR=[30,45,60,90,120,180,240,480],COL=["#2f6f4f","#3b6ea5","#b5651d","#8a4f9e","#a33b5a","#4a7f8a"],DN=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+var cv="sem",cdate=today(),ctf="",cd=null,cerr="",GS=6,GE=20,PX=44,WS=420,WE=1080,DUR=[30,45,60,90,120,180,240,480],COL=["#111111","#3d3d3d","#595959","#262626","#6b6b6b","#858585"],DN=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"],MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 function pd(n){return String(n).padStart(2,"0")}
 function ds(d){return d.getFullYear()+"-"+pd(d.getMonth()+1)+"-"+pd(d.getDate())}
 function dt(s){return new Date(s+"T12:00:00")}
@@ -683,7 +721,7 @@ function cloudView(){var f;
 if(cBusy)f='<h2>Conectando…</h2><p class="note">Un momento, estamos verificando tu sesión.</p>';
 else if(lgv=="cinit")f='<h2>La nube está vacía</h2><p class="note" style="margin:6px 0 14px">Es la primera vez que se conecta esta base de datos. Elige con qué información empezar.</p><div class="row"><button class="btn" data-cld="up">Subir los datos de este equipo a la nube</button><button class="btn alt" data-cld="empty">Empezar vacío</button></div>';
 else f='<h2>Ingresar</h2><div class="row" style="margin-top:10px"><label>Correo<input id="cle" type="email" autocomplete="username"></label><label>Contraseña<input id="clp" type="password" autocomplete="current-password"></label></div><br><button class="btn" data-cld="in">Ingresar</button>';
-return '<div class="login"><h1>'+esc(S.prices.company)+'</h1><br><div class="panel">'+f+(cmsg?'<p style="color:var(--red);margin:12px 0 0">'+esc(cmsg)+'</p>':'')+'</div><p class="note">Ingresa con el correo y la contraseña que te asignó el administrador.</p><p class="note">Compilación 2026-11-28-k · Nube activada</p></div>'}
+return '<div class="login"><h1>'+esc(S.prices.company)+'</h1><br><div class="panel">'+f+(cmsg?'<p style="color:var(--red);margin:12px 0 0">'+esc(cmsg)+'</p>':'')+'</div><p class="note">Ingresa con el correo y la contraseña que te asignó el administrador.</p><p class="note">Compilación 2026-11-28-l · Nube activada</p></div>'}
 function cloudPanel(){if(!cloud)return"";return '<div class="panel"><h2>Datos compartidos (nube)</h2><p style="margin:0 0 10px">Conectado como <b>'+esc(me?me.email:"")+'</b> ('+esc(me?me.role:"")+'). Estado: <b id="cst2">'+cLabel()+'</b>.</p><p class="note" style="margin:0 0 12px">Los cambios se guardan solos y los ven todos los usuarios. Si aparece «sin conexión», no cierres la sesión hasta que vuelva a decir «sincronizado».</p><button class="btn alt" data-cld="all">Volver a subir todo a la nube</button></div>'}
 document.addEventListener("click",async function(e){var t=e.target.closest("[data-cld]");if(!t)return;var a=t.dataset.cld;
 if(a=="in")await cLogin();

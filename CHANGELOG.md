@@ -1,6 +1,8 @@
 # Historial de funciones
 
 ## Versión actual
+- Paleta en blanco y negro (sin verdes): botones, menú, chips, calendario, informes e íconos de la app
+- Rediseño visual tipo Fluent (Microsoft): tipografía Segoe UI, íconos de contorno redondeado en el menú, botones, tarjetas de resumen y portales, controles y tablas más limpios, tarjetas con sombra suave (compilación 2026-11-28-l)
 - Informes con la estructura clásica: Datos del cliente, Datos del servicio, Químicos utilizados, Notas, Recomendaciones del técnico, Recomendaciones generales de seguridad, Fotos en 2 columnas y Firma del cliente, con encabezado y pie de página X de Y. El informe de entrega y recogida de extintores usa el mismo formato
 - Las pestañas «Órdenes» y «Entregas y ventas» se unieron en **Órdenes y entregas**: una sola lista (fumigación y extintores), el formulario «Programar servicio», la orden de venta con precios, el inventario y el catálogo
 - Un solo formulario para programar servicios («Programar servicio», en Calendario y en Órdenes): línea Fumigación y control de plagas o línea Extintores y entregas (entrega, recogida o venta), con cliente nuevo, extintores/productos, técnico, fecha, hora y control de choques de horario entre ambas líneas (compilación 2026-11-28-k)
