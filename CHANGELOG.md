@@ -1,6 +1,12 @@
 # Historial de funciones
 
 ## Versión actual
+- Las pestañas «Órdenes» y «Entregas y ventas» se unieron en **Órdenes y entregas**: una sola lista (fumigación y extintores), el formulario «Programar servicio», la orden de venta con precios, el inventario y el catálogo
+- Un solo formulario para programar servicios («Programar servicio», en Calendario y en Órdenes): línea Fumigación y control de plagas o línea Extintores y entregas (entrega, recogida o venta), con cliente nuevo, extintores/productos, técnico, fecha, hora y control de choques de horario entre ambas líneas (compilación 2026-11-28-k)
+- Nuevo tipo «Recogida de extintores»; el técnico ve en «Mis servicios» tanto las fumigaciones como los servicios de extintores asignados, con resumen de pendientes del día
+- Certificados y servicios: botón «Programar» que abre el formulario con el cliente y el extintor ya cargados
+- Informe de entrega/recogida: fotos de evidencia de lo entregado y de lo recogido (se conservan al redibujar la pantalla, aviso si se completa sin fotos) y título propio para recogidas
+- Órdenes muestra fumigación y extintores en una sola lista, con conteo de fotos
 - Entregas y ventas de extintores programables (hora, duración y técnico): aparecen en el calendario con rayas, bloquean horarios y salen en el portal del técnico (compilación 2026-11-11-j)
 - Informe de entrega y recepción de extintores: persona que recibe, extintores recibidos, fotos de los extintores entregados y recibidos sin límite, notas y firma
 - El stock se descuenta una sola vez, desde el administrador, cuando la entrega pasa a Despachada o Entregada

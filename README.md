@@ -6,9 +6,10 @@ Aplicativo web de uso interno para la gestión de una empresa de control de plag
 
 **Administración** (con contraseña)
 - Resumen de órdenes y servicios
+- **Programación unificada**: fumigación, control de plagas y extintores (entrega, recogida, venta) se programan desde el mismo formulario, en Órdenes o en el calendario
 - Órdenes de servicio y **calendario** (día, semana, mes) con horas, técnico y tiempos libres
 - **Cotizaciones** con documento profesional (mismo formato del informe), editables, IVA por cotización, fotos ilimitadas, lectura de RUT y envío formal por correo con tu autorización
-- **Entregas y ventas** de extintores e insumos, con catálogo, inventario y descuento de stock, programación en el calendario y portal del técnico con informe de entrega y fotos
+- **Órdenes y entregas** (antes dos pestañas): fumigación y extintores en una sola lista; entregas y ventas de extintores e insumos, con catálogo, inventario y descuento de stock, programación en el calendario y portal del técnico con informe de entrega y fotos
 - **Finanzas** (modelo de «Gestión financiera»): resumen mensual, ventas, pagos con retención e ICA, cartera con estado de cuenta, gastos, socios con reparto de utilidad por línea, informe consolidado imprimible e importación de los datos de la aplicación anterior
 - **Recordatorios de cobro** por correo y WhatsApp (con un clic), activables por cliente
 - **Certificados y servicios**: extintores, fumigación y seguridad industrial, con vencimientos, encargado, celular, precio habitual y descripción
@@ -16,9 +17,10 @@ Aplicativo web de uso interno para la gestión de una empresa de control de plag
 - **Respaldo y seguridad**: copia de seguridad, restauración y cambio de contraseña
 
 **Técnicos**
-- Servicios asignados con hora y dirección
+- Servicios asignados (fumigación y extintores) con hora y dirección
 - Check-in con hora y ubicación
 - **Informe de servicio** con el formato de la empresa: datos del cliente y del servicio, **plagas y vectores con descripción profesional** (más "Otros"), **varios químicos** (cantidad, unidad y método), notas, recomendaciones específicas y de seguridad con tiempo de reingreso, **fotos sin límite**, firma del cliente, encabezado y pie con numeración de páginas, listo para PDF
+- **Informe de entrega o recogida de extintores** con fotos de evidencia, extintores recogidos y firma
 - Informe imprimible o en PDF
 
 ## Instalarlo como app
