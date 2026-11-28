@@ -225,6 +225,7 @@ return '<div class="job '+x.status.replace(" ","-")+'"><div style="display:flex;
 document.addEventListener("click",function(e){var t=e.target.closest("[data-act],[data-tab]");if(!t)return;
 if(t.dataset.tab){tab=t.dataset.tab;openId=null;rv=null;rvd=null;return render()}
 var a=t.dataset.act,id=+t.dataset.id,o=S.orders.find(function(x){return x.id==id});
+if(!/^(login-admin|login-tech|out|toggle|start|finish|rv-open|rv-close|ph-del|r-print|add-order|add-client|add-tech)$/.test(a))return;
 if(a=="login-admin"){lgv=hasPw()?"pw":"setpw";aerr=""}
 else if(a=="login-tech"){ses={role:"tech",id:+v("who")}}
 else if(a=="out"){if(cloud){cLogout();return}ses=null;openId=null;rv=null}
